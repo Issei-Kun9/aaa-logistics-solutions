@@ -37,6 +37,9 @@
   box-shadow: 0 0 0 3px rgba(232, 96, 28, 0.15);
 }
 .field textarea { resize: vertical; min-height: 110px; }
+.field input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+.field input[type="number"]::-webkit-outer-spin-button,
+.field input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .field .err {
   display: block;
   margin-top: 5px;
@@ -149,6 +152,7 @@
   background: var(--asphalt-900);
   color: var(--white);
   padding: calc(var(--header-h) + 60px) 0 var(--space-section);
+  color-scheme: dark;
 }
 .track-shell { max-width: 640px; margin: 0 auto; text-align: center; }
 .track-shell .eyebrow { justify-content: center; }
@@ -258,6 +262,6 @@
 /* ======================= Media queries ======================= */
 
 @media (max-width: 768px) {
-  .quote-grid, .contact-grid { grid-template-columns: 1fr; }
-  .form-row, .form-row-3 { grid-template-columns: 1fr; }
+  .quote-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .form-row, .form-row-3 { grid-template-columns: minmax(0, 1fr); }
 }

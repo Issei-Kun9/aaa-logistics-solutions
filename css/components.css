@@ -19,20 +19,29 @@
   border-radius: var(--radius);
   border: 2px solid transparent;
   transition: background-color 0.15s var(--ease-out), color 0.15s var(--ease-out),
-    border-color 0.2s var(--ease-out), transform 0.15s var(--ease-out);
+    border-color 0.2s var(--ease-out), transform 0.15s var(--ease-out),
+    box-shadow 0.2s var(--ease-out);
   white-space: nowrap;
 }
 .btn .btn-arrow { display: inline-block; transition: transform 0.15s var(--ease-out); }
 .btn:hover .btn-arrow { transform: translateX(4px); }
 
-.btn--primary { background: var(--haul-orange); color: var(--white); }
-.btn--primary:hover { background: var(--haul-orange-dark); }
+.btn--primary {
+  background: var(--haul-orange); color: var(--white);
+  box-shadow: 0 8px 24px rgba(232, 96, 28, 0.28);
+}
+.btn--primary:hover {
+  background: var(--haul-orange-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(232, 96, 28, 0.36);
+}
+.btn--primary:active { transform: translateY(0); box-shadow: 0 6px 16px rgba(232, 96, 28, 0.24); }
 
 .btn--primary-inv { background: var(--white); color: var(--haul-orange); }
 .btn--primary-inv:hover { background: var(--concrete-100); }
 
 .btn--secondary { background: transparent; border-color: var(--white); color: var(--white); }
-.btn--secondary:hover { background: var(--steel-500); border-color: var(--steel-500); }
+.btn--secondary:hover { background: var(--steel-500); border-color: var(--steel-500); transform: translateY(-2px); }
 
 .btn--dark { background: var(--asphalt-900); color: var(--white); }
 .btn--dark:hover { background: var(--asphalt-700); }
@@ -321,7 +330,7 @@
 }
 .footer-bottom .legal { display: flex; gap: 18px; margin-left: auto; }
 .footer-bottom .legal a:hover { color: var(--white); }
-.badge-row { display: flex; gap: 14px; align-items: center; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .badge-chip {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
@@ -471,6 +480,51 @@
 }
 .stat-value--accent { color: var(--haul-orange); }
 
+/* ======================= Split media layout (shared) ======================= */
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+}
+.split-media { position: relative; }
+.split-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.split-media::after {
+  content: '';
+  position: absolute;
+  right: -14px; bottom: -14px;
+  width: 60%;
+  height: 60%;
+  border-right: 3px solid var(--haul-orange);
+  border-bottom: 3px solid var(--haul-orange);
+  z-index: -1;
+  border-radius: var(--radius);
+}
+
+/* ======================= Final CTA band (shared) ======================= */
+
+.cta-band {
+  position: relative;
+  background: var(--haul-orange);
+  color: var(--white);
+  text-align: center;
+  padding: clamp(4rem, 8vw, 6rem) 0;
+  overflow: hidden;
+}
+.cta-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.06) 0 3px, transparent 3px 22px);
+  pointer-events: none;
+}
+.cta-band > .container { position: relative; z-index: 1; }
+.cta-band h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); max-width: 760px; margin: 0 auto 0.8rem; }
+.cta-band p { font-size: 1.1rem; opacity: 0.95; margin-bottom: 2rem; }
+.cta-band .btn { font-size: 0.875rem; padding: 18px 36px; }
+.cta-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+
 /* ======================= Media queries ======================= */
 
 @media (max-width: 1024px) {
@@ -503,11 +557,13 @@
     padding: calc(var(--header-h-mobile) + 12px) 7vw calc(150px + env(safe-area-inset-bottom));
   }
   .mobile-drawer nav a { font-size: 1.4rem; min-height: 52px; }
-  .drawer-actions { left: 7vw; right: 7vw; bottom: calc(20px + env(safe-area-inset-bottom)); }
+  .drawer-actions { left: 6vw; right: 6vw; bottom: calc(20px + env(safe-area-inset-bottom)); }
+  .drawer-actions .btn { padding: 14px 12px; font-size: 0.7rem; letter-spacing: 0.05em; min-height: 52px; }
 
   /* ---- Footer stacks (footer lives here, so all pages get it) ---- */
   .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .footer-bottom .container { flex-direction: column; align-items: flex-start; }
   .footer-bottom .legal { margin-left: 0; }
   .footer-phone { font-size: 1.35rem; }
+  .split { grid-template-columns: 1fr; }
 }

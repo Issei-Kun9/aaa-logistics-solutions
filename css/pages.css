@@ -80,7 +80,7 @@
 .service-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .service-row:nth-child(even) { direction: rtl; }
 .service-row > * { direction: ltr; }
-.service-media img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); }
+.service-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
 .service-body .eyebrow { margin-bottom: 0.9rem; }
 .service-body h2 { font-size: clamp(1.7rem, 2.8vw, 2.1rem); margin-bottom: 1rem; }
 .service-body p { color: var(--ink-muted); }
@@ -160,7 +160,7 @@
 .industry-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .industry-band:nth-child(even) .industry-row { direction: rtl; }
 .industry-row > * { direction: ltr; }
-.industry-media img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); }
+.industry-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
 .industry-body h2 { margin-bottom: 1rem; font-size: clamp(1.7rem, 2.8vw, 2.1rem); }
 .industry-body p { color: var(--ink-muted); }
 .case-metric {
@@ -284,7 +284,9 @@
   padding: 1.1rem 0;
   font-weight: 700;
   font-size: 1.02rem;
+  transition: color 0.15s var(--ease-out);
 }
+.faq-q:hover { color: var(--haul-orange); }
 .faq-q .faq-chev { color: var(--haul-orange); flex-shrink: 0; transition: transform 0.2s var(--ease-out); }
 .faq-item.is-open .faq-chev { transform: rotate(180deg); }
 .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.25s var(--ease-out); }

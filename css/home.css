@@ -185,26 +185,6 @@ body.is-scrolled .hero-scroll { opacity: 0; transition: opacity 0.4s; }
 
 /* ======================= Why AAA / differentiators ======================= */
 
-.split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(2.5rem, 5vw, 5rem);
-  align-items: center;
-}
-.split-media { position: relative; }
-.split-media img { width: 100%; border-radius: var(--radius); }
-.split-media::after {
-  content: '';
-  position: absolute;
-  right: -14px; bottom: -14px;
-  width: 60%;
-  height: 60%;
-  border-right: 3px solid var(--haul-orange);
-  border-bottom: 3px solid var(--haul-orange);
-  z-index: -1;
-  border-radius: var(--radius);
-}
-
 .check-list li {
   display: flex;
   gap: 16px;
@@ -241,9 +221,10 @@ body.is-scrolled .hero-scroll { opacity: 0; transition: opacity 0.4s; }
   padding: 1.25rem 1.4rem;
   cursor: pointer;
   text-align: left;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease-out);
 }
 .chip:hover, .chip.is-open { border-color: var(--steel-500); box-shadow: 0 8px 24px rgba(20, 23, 26, 0.1); }
+.chip:hover { transform: translateY(-2px); }
 .chip .chip-title {
   display: flex;
   align-items: center;
@@ -385,26 +366,7 @@ body.is-scrolled .hero-scroll { opacity: 0; transition: opacity 0.4s; }
 
 /* ======================= Final CTA band ======================= */
 
-.cta-band {
-  position: relative;
-  background: var(--haul-orange);
-  color: var(--white);
-  text-align: center;
-  padding: clamp(4rem, 8vw, 6rem) 0;
-  overflow: hidden;
-}
-.cta-band::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.06) 0 3px, transparent 3px 22px);
-  pointer-events: none;
-}
-.cta-band > .container { position: relative; z-index: 1; }
-.cta-band h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); max-width: 760px; margin: 0 auto 0.8rem; }
-.cta-band p { font-size: 1.1rem; opacity: 0.95; margin-bottom: 2rem; }
-.cta-band .btn { font-size: 0.875rem; padding: 18px 36px; }
-.cta-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+/* (.cta-band + .split live in components.css — shared with inner pages) */
 
 /* ======================= Media queries ======================= */
 
@@ -424,7 +386,6 @@ body.is-scrolled .hero-scroll { opacity: 0; transition: opacity 0.4s; }
   .hero-scroll { display: none; }
   .svc-grid { grid-template-columns: 1fr; }
   .chip-grid { grid-template-columns: 1fr; }
-  .split { grid-template-columns: 1fr; }
   .stat-row { grid-template-columns: repeat(2, 1fr); }
   .tst-slide { padding: 0.5rem 0; }
   .footer-grid { grid-template-columns: 1fr; }

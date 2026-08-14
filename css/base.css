@@ -35,17 +35,34 @@ h1, h2, h3, h4 {
   text-transform: uppercase;
   letter-spacing: -0.01em;
   line-height: 1.08;
+  text-wrap: balance;
 }
 
 h1 { font-size: var(--text-h1); line-height: var(--text-h1-lh); }
 h2 { font-size: var(--text-h2); line-height: var(--text-h2-lh); }
 h3 { font-size: var(--text-h3); line-height: var(--text-h3-lh); }
 
+p { text-wrap: pretty; }
 p + p { margin-top: 1em; }
+
+::placeholder { color: #9AA2A9; opacity: 1; }
 
 ::selection { background: var(--haul-orange); color: var(--white); }
 
 :focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 2px; }
+
+/* ---- Branded scrollbar (industrial steel on asphalt) ---- */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--concrete-100); }
+::-webkit-scrollbar-thumb {
+  background: var(--asphalt-700);
+  border: 3px solid var(--concrete-100);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--haul-orange); }
+@supports (scrollbar-color: red auto) {
+  html { scrollbar-color: var(--asphalt-700) var(--concrete-100); scrollbar-width: thin; }
+}
 
 .container { width: min(1200px, 92vw); margin-inline: auto; }
 
