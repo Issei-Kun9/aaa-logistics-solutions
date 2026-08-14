@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track a Shipment — AAA Logistics Solutions | Live Load Status</title>
+<meta name="description" content="Track your AAA Logistics Solutions shipment by load or manifest number. Live status, route, ETA, and last GPS ping.">
+<meta property="og:title" content="Track a Shipment — AAA Logistics Solutions">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="AAA Logistics Solutions — home">
+      <span class="logo-name">AAA LOGISTICS SOLUTIONS</span>
+      <span class="logo-tag">HEAVY HAUL. HANDLED.</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="services.html">Services</a>
+      <a href="fleet.html">Fleet</a>
+      <a href="industries.html">Industries</a>
+      <a href="about.html">About</a>
+      <a href="track.html">Track Shipment</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" href="tel:+15555550148">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        (555) 555-0148
+      </a>
+      <a class="btn btn--primary" href="quote.html">GET A QUOTE <span class="btn-arrow">→</span></a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <nav aria-label="Mobile">
+    <a href="services.html">Services</a>
+    <a href="fleet.html">Fleet</a>
+    <a href="industries.html">Industries</a>
+    <a href="about.html">About</a>
+    <a href="track.html">Track Shipment</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
+  <div class="drawer-actions">
+    <a class="btn btn--primary" href="tel:+15555550148">CALL DISPATCH</a>
+    <a class="btn btn--secondary" href="quote.html">GET A QUOTE</a>
+  </div>
+</div>
+
+<main class="track-page">
+  <div class="container track-shell">
+    <span class="eyebrow eyebrow--light reveal">[ TRACK A SHIPMENT ]</span>
+    <h1 class="reveal" data-dir="up">Where's your load?</h1>
+    <p class="reveal" data-dir="up" style="color:#9AA2A9;max-width:520px;margin:1rem auto 0">Enter the load or manifest number from your confirmation to see live status, route, and ETA.</p>
+
+    <div class="track-form-card reveal" data-dir="up">
+      <form id="trackForm" novalidate>
+        <div class="field">
+          <label for="manifest">Load / Manifest #</label>
+          <input type="text" id="manifest" name="manifest" placeholder="e.g. AAA-48291" style="text-transform:uppercase">
+          <span class="err" aria-live="polite"></span>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit" style="padding:16px 32px">
+          <svg class="btn-spinner" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+          </svg>
+          <span class="btn-label">TRACK LOAD <span class="btn-arrow">→</span></span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Result state (shown via forms.js when a matching number is entered) -->
+    <div class="track-result" id="trackResult" aria-live="polite">
+      <div class="manifest-card" data-live>
+        <div class="manifest-head">
+          <span>MANIFEST &middot; #AAA-48291</span>
+          <span class="live">LIVE</span>
+        </div>
+        <div class="manifest-route">
+          <svg viewBox="0 0 360 46" aria-hidden="true">
+            <text x="14" y="12" font-size="11" letter-spacing="1">HOUSTON, TX</text>
+            <text x="346" y="12" font-size="11" text-anchor="end" letter-spacing="1">DENVER, CO</text>
+            <line class="route-line" x1="14" y1="30" x2="346" y2="30"/>
+            <circle cx="14" cy="30" r="5" fill="#E8601C"/>
+            <circle cx="346" cy="30" r="5" fill="#FFC72C"/>
+          </svg>
+        </div>
+        <div class="manifest-metrics">
+          <div class="manifest-metric">
+            <div class="m-label">Weight</div>
+            <div class="m-value">94,500 LBS</div>
+          </div>
+          <div class="manifest-metric">
+            <div class="m-label">ETA</div>
+            <div class="m-value">18 HRS</div>
+          </div>
+        </div>
+        <div class="manifest-foot">
+          <span>LAST GPS PING &middot; 14 MIN AGO</span>
+          <span class="status-pill">IN TRANSIT</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error / not-found state: dead-end becomes a conversion path -->
+    <div class="track-empty" id="trackEmpty" aria-live="polite">
+      <p><strong style="color:var(--white)">Can't find that number?</strong><br>It may not be in the system yet, or the format may differ.</p>
+      <p>Call dispatch and we'll pull it up for you.</p>
+      <a class="btn btn--primary" href="tel:+15555550148">CALL DISPATCH (555) 555-0148</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="hazard-strip" aria-hidden="true"></div>
+  <div class="container footer-grid">
+    <div class="footer-col footer-company">
+      <a class="logo" href="index.html">
+        <span class="logo-name">AAA LOGISTICS SOLUTIONS</span>
+        <span class="logo-tag">HEAVY HAUL. HANDLED.</span>
+      </a>
+      <p>Family-operated heavy-haul carrier since 2009. Oversized, overweight, and high-value freight — coast to coast.</p>
+      <span class="footer-dot-mc">USDOT #1234567 &middot; MC #987654</span>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html#flatbed">Flatbed Transport</a></li>
+        <li><a href="services.html#stepdeck">Step-Deck Hauling</a></li>
+        <li><a href="services.html#lowboy">RGN &amp; Lowboy</a></li>
+        <li><a href="services.html#permits">Oversized Permitting</a></li>
+        <li><a href="services.html#expedited">Expedited Heavy Haul</a></li>
+        <li><a href="services.html#warehousing">Warehousing &amp; Cross-Dock</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="fleet.html">Fleet &amp; Equipment</a></li>
+        <li><a href="industries.html">Industries We Serve</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact / Dispatch</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Get In Touch</h4>
+      <a class="footer-phone" href="tel:+15555550148">(555) 555-0148</a>
+      <p class="mono-line">dispatch@aaalogisticssolutions.com</p>
+      <span class="dispatch-badge">DISPATCH 24/7/365</span>
+      <p class="mono-line" style="margin-top:.9rem">2400 Freight Yard Blvd<br>Suite 40, Houston, TX 77001</p>
+      <a class="btn btn--primary" href="quote.html">REQUEST A QUOTE <span class="btn-arrow">→</span></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span>© <span id="year">2026</span> AAA Logistics Solutions. All rights reserved.</span>
+      <div class="badge-row">
+        <span class="badge-chip">FMCSA REGISTERED</span>
+        <span class="badge-chip">USDOT COMPLIANT</span>
+        <span class="badge-chip">$2M CARGO INSURANCE</span>
+        <span class="badge-chip">TIA MEMBER</span>
+      </div>
+      <div class="legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta-bar">
+  <a class="cta-call" href="tel:+15555550148">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    CALL DISPATCH
+  </a>
+  <a class="cta-quote" href="quote.html">GET A QUOTE</a>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/forms.js"></script>
+</body>
+</html>

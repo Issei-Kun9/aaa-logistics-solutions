@@ -1,0 +1,122 @@
+/* ============================================================
+   Base — reset, typography, layout primitives, utilities
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--ink-900);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+input, select, textarea { font: inherit; color: inherit; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+}
+
+h1 { font-size: var(--text-h1); line-height: var(--text-h1-lh); }
+h2 { font-size: var(--text-h2); line-height: var(--text-h2-lh); }
+h3 { font-size: var(--text-h3); line-height: var(--text-h3-lh); }
+
+p + p { margin-top: 1em; }
+
+::selection { background: var(--haul-orange); color: var(--white); }
+
+:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 2px; }
+
+.container { width: min(1200px, 92vw); margin-inline: auto; }
+
+/* ---- Manifest-tag eyebrow (section labels) ---- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--haul-orange);
+  border: 1.5px solid currentColor;
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  margin-bottom: 1.25rem;
+}
+.eyebrow::before { content: '▸'; font-size: 12px; }
+.eyebrow--light { color: var(--signal-yellow); }
+
+/* ---- Section primitives ---- */
+.section { padding-block: var(--space-section); }
+.section--dark { background: var(--asphalt-900); color: var(--white); }
+.section--steel { background: var(--asphalt-700); color: var(--white); }
+.section--light { background: var(--concrete-100); }
+.section--white { background: var(--white); }
+
+.section-head { max-width: 760px; margin-bottom: 3rem; }
+.section-head p.lede { margin-top: 1.1rem; font-size: 1.125rem; color: var(--ink-muted); }
+.section--dark .section-head p.lede { color: #B9C0C6; }
+
+.section-title--accent { color: var(--haul-orange); }
+
+/* ---- Hazard-stripe divider (signature motif, 2-3 uses only) ---- */
+.hazard-strip {
+  height: 10px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--signal-yellow) 0 14px,
+    var(--asphalt-900) 14px 28px
+  );
+}
+
+/* ---- Scroll-reveal system ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease-expo), transform 0.7s var(--ease-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal[data-dir="left"]  { transform: translateX(-28px); }
+.reveal[data-dir="right"] { transform: translateX(28px); }
+.reveal[data-dir="zoom"]  { transform: scale(0.96); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: opacity 0.3s linear; }
+}
+
+/* ---- Mono data styling ---- */
+.mono { font-family: var(--font-mono); }
+
+/* ---- Utility ---- */
+.mt-0 { margin-top: 0; }
+.center { text-align: center; }
+.center .section-head { margin-inline: auto; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}

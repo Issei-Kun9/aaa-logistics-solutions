@@ -1,0 +1,58 @@
+/* ============================================================
+   AAA LOGISTICS SOLUTIONS — Design Tokens
+   Industrial signage × bill-of-lading. Steel, asphalt, hazard-yellow.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@700;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* ---- Color palette (spec §0) ---- */
+  --asphalt-900: #14171A;
+  --asphalt-700: #22262B;
+  --steel-500: #3D5A73;
+  --haul-orange: #E8601C;
+  --haul-orange-dark: #C9520F;
+  --signal-yellow: #FFC72C;
+  --concrete-100: #F0F0EE;
+  --white: #FFFFFF;
+  --ink-900: #181A1B;
+  --ink-muted: #5B636B;
+  --line: #D9D8D4;
+  --success: #2E9E5B;
+  --danger: #D6452A;
+
+  /* ---- Typography ---- */
+  --font-display: 'Archivo Black', 'Barlow Condensed', 'Arial Black', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* ---- Type scale ---- */
+  --text-h1: clamp(2.25rem, 5.2vw, 4rem);
+  --text-h1-lh: 1.04;
+  --text-h2: clamp(1.9rem, 3.4vw, 2.5rem);
+  --text-h2-lh: 1.1;
+  --text-h3: clamp(1.4rem, 2.2vw, 1.75rem);
+  --text-h3-lh: 1.2;
+  --text-body: 1.125rem;
+  --text-caption: 0.875rem;
+
+  /* ---- Spacing ---- */
+  --space-section: clamp(4rem, 9vw, 7rem);
+  --radius: 2px;
+  --header-h: 88px;
+  --header-h-scrolled: 64px;
+
+  /* ---- Motion (expo-out, weighty/mechanical) ---- */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---- Focus ring ---- */
+  --focus-ring: 0 0 0 2px var(--white), 0 0 0 4px var(--haul-orange);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ease-expo: linear;
+    --ease-out: linear;
+  }
+}
