@@ -419,6 +419,9 @@ body.is-scrolled .hero-scroll { opacity: 0; transition: opacity 0.4s; }
 @media (max-width: 768px) {
   .hero-inner { grid-template-columns: 1fr; }
   .hero-manifest { justify-self: start; width: min(420px, 100%); }
+  .hero-ctas { flex-direction: column; align-items: stretch; }
+  .hero-ctas .btn { width: 100%; justify-content: center; }
+  .hero-scroll { display: none; }
   .svc-grid { grid-template-columns: 1fr; }
   .chip-grid { grid-template-columns: 1fr; }
   .split { grid-template-columns: 1fr; }
@@ -430,4 +433,5 @@ body.is-scrolled .hero-scroll { opacity: 0; transition: opacity 0.4s; }
 
 @media (max-width: 480px) {
   .stat-row { grid-template-columns: 1fr; }
+  .timeline { grid-template-columns: 1fr; }
 }

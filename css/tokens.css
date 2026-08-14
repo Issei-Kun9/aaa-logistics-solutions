@@ -41,6 +41,7 @@
   --radius: 2px;
   --header-h: 88px;
   --header-h-scrolled: 64px;
+  --header-h-mobile: 64px;
 
   /* ---- Motion (expo-out, weighty/mechanical) ---- */
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);

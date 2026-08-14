@@ -348,5 +348,8 @@
   .service-row:nth-child(even), .industry-band:nth-child(even) .industry-row { direction: ltr; }
   .fleet-grid, .team-grid, .safety-grid, .compliance-grid { grid-template-columns: 1fr; }
   .spec-table .spec-row { grid-template-columns: 1fr; }
-  .services-subnav { top: var(--header-h-scrolled); }
+  .services-subnav { top: var(--header-h-mobile); }
+  .page-hero { padding: calc(var(--header-h-mobile) + 36px) 0 56px; min-height: 44vh; }
+  .page-hero .hero-meta { gap: 6px 12px; font-size: 0.72rem; }
+  .faq-q { font-size: 0.95rem; }
 }
